@@ -6,7 +6,7 @@ import (
 	"strings"
 )
 
-func RenderLine(line string, banner map[rune][]string, w io.Writer) {
+func RenderLine(line string, banner map[rune][]string, w io.Writer) error {
 
 	lines := strings.Split(line, "\n")
 
@@ -20,7 +20,8 @@ func RenderLine(line string, banner map[rune][]string, w io.Writer) {
 		for _, c := range l {
 			art, ok := banner[c]
 			if !ok {
-				art = banner['?']
+				// art = banner['?']
+				return fmt.Errorf("invalid character")
 			}
 			for row := 0; row < 8; row++ {
 				output[row] += art[row]
@@ -31,6 +32,7 @@ func RenderLine(line string, banner map[rune][]string, w io.Writer) {
 		}
 	
 	}
+	return nil
 }
 
 func PrintEmptyLine(w io.Writer) {
