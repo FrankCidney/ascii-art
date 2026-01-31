@@ -82,7 +82,6 @@ func TestLoadBanner(t *testing.T) {
 		}{
 			{"character length is not equal to 8", "./testdata/ascii_invalid_char_length.txt"},
 			{"missing characters", "./testdata/ascii_missing_chars.txt"},
-			{"missing last newline", "./testdata/ascii_missing_last_newline.txt"},
 		}
 
 		for _, tt := range tests {

@@ -30,12 +30,7 @@ func TestRenderLine(t *testing.T) {
 		// The print/render function should write something to the writer
 		if got == "" {
 			t.Fatal("expected output, got empty string")
-		}
-
-		// lines := strings.Split(strings.TrimSuffix(got, "\n"), "\n")
-		// if len(lines) != 8 {
-		// 	t.Fatalf("expected 8 lines, got %d", len(lines))
-		// }
+		}	
 	})
 
 	t.Run("fails when input character is not allowed ascii", func(t *testing.T) {
@@ -50,7 +45,7 @@ func TestRenderLine(t *testing.T) {
 
 		err = RenderLine("\t", bannerMap, &buf)
 		if err == nil {
-			t.Fatalf("expected err: %v, got nil", err)
+			t.Fatalf("expected error, got nil")
 		}
 	})
 }
